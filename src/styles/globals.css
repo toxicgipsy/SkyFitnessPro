@@ -1,0 +1,21 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Arial, sans-serif;
+  color: #171717;
+  background-color: #fafafa;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img,
+video {
+  max-width: 100%;
+}
