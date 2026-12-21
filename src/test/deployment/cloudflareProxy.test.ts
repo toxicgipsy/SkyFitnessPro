@@ -52,7 +52,7 @@ test.each(['POST', 'PATCH'])(
     expect(headers.get('Authorization')).toBe('Bearer token');
     expect(headers.get('Content-Type')).toBe('text/plain;charset=UTF-8');
     expect(headers.get('Cookie')).toBeNull();
-    expect(options.redirect).toBe('error');
+    expect(options.redirect).toBe('manual');
   },
 );
 test('Сохраняет статус и сообщение ошибки API', async () => {
@@ -85,3 +85,23 @@ test('Возвращает понятное сообщение при сетев
     'Не удалось связаться с сервером. Попробуйте ещё раз.',
   );
 });
+
+test.each([301, 302, 303, 307, 308])(
+  'Не передаёт запрос и токен по внешнему перенаправлению %s',
+  async (status) => {
+    fetchMock.mockResolvedValue(
+      new Response(null, {
+        status,
+        headers: { Location: 'https://other.example' },
+      }),
+    );
+    const response = await onRequest({
+      request: new Request('https://fitness.pages.dev/api/fitness/users/me', {
+        headers: { Authorization: 'Bearer token' },
+      }),
+    });
+    expect(response.status).toBe(502);
+    expect(response.headers.get('Location')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  },
+);

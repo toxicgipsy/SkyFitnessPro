@@ -21,9 +21,12 @@ export async function onRequest({
       body: ['GET', 'HEAD'].includes(request.method)
         ? undefined
         : await request.arrayBuffer(),
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(20_000),
     });
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      throw new Error('Неожиданное перенаправление API');
+    }
     const responseHeaders = new Headers(response.headers);
     responseHeaders.set('Cache-Control', 'no-store');
     responseHeaders.delete('Set-Cookie');
