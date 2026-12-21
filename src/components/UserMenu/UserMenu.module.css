@@ -1,0 +1,70 @@
+.root {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+}
+.avatar {
+  flex-shrink: 0;
+}
+.name {
+  margin-left: 8px;
+  font-size: 24px;
+  line-height: 28px;
+}
+.openChevron {
+  transform: rotate(180deg);
+}
+.panel {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 266px;
+  padding: 30px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 4px 67px rgb(0 0 0 / 8%);
+  text-align: center;
+}
+.userName {
+  margin: 0;
+  font-size: 18px;
+  line-height: 22px;
+}
+.email {
+  margin: -2px 0 22px;
+  color: #999;
+  font-size: 18px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .trigger {
+    min-height: 36px;
+    gap: 10px;
+  }
+  .name {
+    display: none;
+  }
+  .panel {
+    top: 56px;
+    width: min(266px, calc(100vw - 32px));
+  }
+}
