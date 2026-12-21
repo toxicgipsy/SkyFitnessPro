@@ -16,7 +16,7 @@ function readSession(): Session {
   try {
     token = localStorage.getItem(tokenKey);
   } catch {
-    /* Storage can be unavailable in private browsing. */
+    // Если хранилище недоступно, начинаем без сохранённой сессии.
   }
   return { status: token ? 'loading' : 'guest', token, user: null, error: '' };
 }
@@ -39,7 +39,7 @@ export default function useSession() {
           try {
             localStorage.removeItem(tokenKey);
           } catch {
-            /* The in-memory session is still cleared. */
+            // Состояние приложения всё равно очищается.
           }
           setSession({ status: 'guest', token: null, user: null, error: '' });
         } else
@@ -59,7 +59,7 @@ export default function useSession() {
     try {
       localStorage.removeItem(tokenKey);
     } catch {
-      /* The in-memory session is still cleared. */
+      // Состояние приложения всё равно очищается.
     }
     setSession({ status: 'guest', token: null, user: null, error: '' });
   }, []);
