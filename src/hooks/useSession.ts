@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ApiError } from '@/api/client';
+import { isSessionError } from '@/api/client';
 import { getProfile } from '@/api/profileApi';
 import type { ApiUser } from '@/types/api';
 
@@ -35,7 +35,7 @@ export default function useSession() {
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
-        if (error instanceof ApiError && error.status === 401) {
+        if (isSessionError(error)) {
           try {
             localStorage.removeItem(tokenKey);
           } catch {

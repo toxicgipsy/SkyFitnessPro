@@ -36,3 +36,13 @@ test('Просроченный токен удаляется, ошибка се�
   await waitFor(() => expect(result.current.status).toBe('guest'));
   expect(localStorage.getItem('skyfitnesspro.token')).toBeNull();
 });
+
+test('Неверный токен с фактическим статусом API 400 тоже очищает сессию', async () => {
+  localStorage.setItem('skyfitnesspro.token', 'invalid-token');
+  jest
+    .mocked(getProfile)
+    .mockRejectedValue(new ApiError('Невалидный токен', 400));
+  const { result } = renderHook(() => useSession());
+  await waitFor(() => expect(result.current.status).toBe('guest'));
+  expect(localStorage.getItem('skyfitnesspro.token')).toBeNull();
+});

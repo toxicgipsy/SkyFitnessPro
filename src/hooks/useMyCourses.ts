@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ApiError } from '@/api/client';
+import { isSessionError } from '@/api/client';
 import {
   getCourse,
   getCourseProgress,
@@ -55,8 +55,7 @@ export default function useMyCourses(
       })
       .catch((reason: unknown) => {
         if (controller.signal.aborted) return;
-        if (reason instanceof ApiError && reason.status === 401)
-          expire.current();
+        if (isSessionError(reason)) expire.current();
         else {
           setError(
             reason instanceof Error
@@ -90,8 +89,7 @@ export default function useMyCourses(
       return true;
     } catch (reason) {
       if (!controller.signal.aborted) {
-        if (reason instanceof ApiError && reason.status === 401)
-          expire.current();
+        if (isSessionError(reason)) expire.current();
         else
           setError(
             reason instanceof Error

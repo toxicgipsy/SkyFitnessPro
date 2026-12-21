@@ -1,4 +1,4 @@
-import { ApiError, request } from './client';
+import { ApiError, request, isSessionError } from './client';
 
 const originalFetch = globalThis.fetch;
 const fetchMock = jest.fn<ReturnType<typeof fetch>, Parameters<typeof fetch>>();
@@ -40,7 +40,7 @@ test('Передаёт токен и JSON-тело запроса', async () => 
       method: 'POST',
       headers: {
         Authorization: 'Bearer token',
-        'Content-Type': 'application/json',
+        'Content-Type': 'text/plain;charset=UTF-8',
       },
       body: '{"courseId":"yoga"}',
     }),
@@ -76,4 +76,15 @@ test('Нечитаемый ответ сервера превращает в п�
     status: 503,
     message: 'Не удалось выполнить запрос. Попробуйте ещё раз.',
   });
+});
+
+test.each([
+  [new ApiError('Отсутствует Authorization токен', 401), true],
+  [new ApiError('Невалидный токен', 400), true],
+  [new ApiError('ID курса должен быть указан', 400), false],
+  [new ApiError('Курс недоступен', 403), false],
+  [new ApiError('Невалидный токен', 500), false],
+  [new Error('Невалидный токен'), false],
+])('Распознаёт только фактические ошибки сессии: %s', (error, expected) => {
+  expect(isSessionError(error)).toBe(expected);
 });

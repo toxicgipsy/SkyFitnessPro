@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import ProfileLoading from '@/components/ProfileLoading/ProfileLoading';
-import { request, ApiError } from '@/api/client';
+import { request, isSessionError } from '@/api/client';
 import type { ApiWorkout, ApiWorkoutProgress } from '@/types/api';
 import type { UserPreview } from '@/types/user';
 import WorkoutPage from './WorkoutPage';
@@ -45,7 +45,7 @@ export default function ConnectedWorkout({
       })
       .catch((reason: unknown) => {
         if (controller.signal.aborted) return;
-        if (reason instanceof ApiError && reason.status === 401) onSignOut();
+        if (isSessionError(reason)) onSignOut();
         else
           setError(
             reason instanceof Error
@@ -86,7 +86,7 @@ export default function ConnectedWorkout({
             { method: 'PATCH', token, body: JSON.stringify({ progressData }) },
           );
         } catch (reason) {
-          if (reason instanceof ApiError && reason.status === 401) onSignOut();
+          if (isSessionError(reason)) onSignOut();
           throw reason;
         }
       }}

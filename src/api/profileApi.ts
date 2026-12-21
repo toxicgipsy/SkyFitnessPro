@@ -1,4 +1,4 @@
-import { request } from './client';
+import { request, ApiError } from './client';
 import type {
   ApiCourse,
   ApiCourseProgress,
@@ -6,10 +6,32 @@ import type {
   ApiWorkout,
 } from '@/types/api';
 
-export const getProfile = (
+export const getProfile = async (
   token: string,
   signal?: AbortSignal,
-): Promise<ApiUser> => request('/users/me', { token, signal });
+): Promise<ApiUser> => {
+  const response = await request<unknown>('/users/me', { token, signal });
+  const user =
+    response && typeof response === 'object' && 'user' in response
+      ? response.user
+      : response;
+  if (
+    !user ||
+    typeof user !== 'object' ||
+    !('email' in user) ||
+    typeof user.email !== 'string' ||
+    !('selectedCourses' in user) ||
+    !Array.isArray(user.selectedCourses) ||
+    !user.selectedCourses.every(
+      (id: unknown): id is string => typeof id === 'string',
+    )
+  ) {
+    throw new ApiError(
+      'Сервер вернул некорректные данные профиля. Попробуйте ещё раз.',
+    );
+  }
+  return { email: user.email, selectedCourses: user.selectedCourses };
+};
 export const getCourse = (
   id: string,
   signal?: AbortSignal,

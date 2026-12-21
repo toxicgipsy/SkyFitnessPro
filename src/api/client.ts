@@ -9,8 +9,9 @@ export class ApiError extends Error {
   }
 }
 
-type RequestOptions = Omit<RequestInit, 'headers'> & {
+type RequestOptions = Omit<RequestInit, 'headers' | 'body'> & {
   token?: string;
+  body?: string;
   headers?: Record<string, string>;
 };
 
@@ -21,7 +22,8 @@ export async function request<T>(
   if (!apiBaseUrl)
     throw new ApiError('Не удалось подключиться к сервису. Попробуйте позже.');
   const headers = { ...options.headers };
-  if (options.body) headers['Content-Type'] = 'application/json';
+  // API вручную разбирает JSON.parse(req.body), ожидая строковое тело.
+  if (options.body) headers['Content-Type'] = 'text/plain;charset=UTF-8';
   if (token) headers.Authorization = `Bearer ${token}`;
   let response: Response;
   try {
@@ -44,4 +46,13 @@ export async function request<T>(
     throw new ApiError(message, response.status);
   }
   return data as T;
+}
+
+export function isSessionError(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    (error.status === 401 ||
+      (error.status === 400 &&
+        error.message.trim().toLowerCase() === 'невалидный токен'))
+  );
 }
