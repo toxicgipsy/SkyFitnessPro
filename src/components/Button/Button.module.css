@@ -15,44 +15,49 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
 }
-
-.button:hover {
-  background: #c6f443;
+.button:enabled:hover {
+  background: #c6ff00;
 }
-
-.button:active {
-  background: #a9d524;
+.button:enabled:active {
+  color: #fff;
+  background: #000;
 }
-
 .button:disabled {
+  color: #999;
+  background: #f7f7f7;
   cursor: default;
-  opacity: 0.5;
 }
-
+.outline {
+  border: 1px solid #000;
+  padding-block: 15px;
+  background: #fff;
+}
+.outline:enabled:hover {
+  background: #f7f7f7;
+}
+.outline:enabled:active {
+  color: #000;
+  background: #e9ecec;
+}
+.outline:disabled {
+  color: #999;
+  border-color: #999;
+  background: #fff;
+}
 @media (max-width: 767px) {
   .compactOnMobile {
     min-height: 36px;
     padding: 8px 16px;
   }
 }
-
 @media (max-width: 359px) {
   .compactOnMobile {
     padding-inline: 14px;
     font-size: 16px;
   }
-}
-
-.outline {
-  border: 1px solid #000;
-  padding-block: 15px;
-  background: #fff;
-}
-.outline:hover {
-  background: #f3f3f3;
-}
-.outline:active {
-  background: #e5e5e5;
 }

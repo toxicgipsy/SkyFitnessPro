@@ -6,6 +6,7 @@ import type { UserPreview } from '@/types/user';
 import styles from './SiteHeader.module.css';
 
 type SiteHeaderProps = {
+  showTagline?: boolean;
   onSignIn?: () => void;
   user?: UserPreview;
   onProfile?: () => void;
@@ -14,6 +15,7 @@ type SiteHeaderProps = {
 
 export default function SiteHeader({
   onSignIn,
+  showTagline = true,
   user,
   onProfile,
   onSignOut,
@@ -24,7 +26,11 @@ export default function SiteHeader({
         <div className={styles.row}>
           <div className={styles.identity}>
             <Brand />
-            <p className={styles.tagline}>Онлайн-тренировки для занятий дома</p>
+            {showTagline && (
+              <p className={styles.tagline}>
+                Онлайн-тренировки для занятий дома
+              </p>
+            )}
           </div>
           {user ? (
             <UserMenu user={user} onProfile={onProfile} onSignOut={onSignOut} />

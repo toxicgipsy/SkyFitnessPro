@@ -1,31 +1,44 @@
 import Container from '@/components/Container/Container';
+import CourseGrid from '@/components/CourseGrid/CourseGrid';
 import CourseCard from '@/components/CourseCard/CourseCard';
 import HomeHero from '@/components/HomeHero/HomeHero';
 import ScrollToTop from '@/components/ScrollToTop/ScrollToTop';
 import SiteHeader from '@/components/SiteHeader/SiteHeader';
 import { previewCourses } from '@/data/courses';
+import type { UserPreview } from '@/types/user';
 import type { CoursePreview } from '@/types/course';
 import styles from './HomePage.module.css';
 
 type HomePageProps = {
   courses?: CoursePreview[];
+  user?: UserPreview;
+  onSignOut?: () => void;
+  onProfile?: () => void;
   onSignIn?: () => void;
   onAddCourse?: (courseId: string) => void;
 };
 
 export default function HomePage({
   courses = previewCourses,
+  user,
+  onSignOut,
+  onProfile,
   onSignIn,
   onAddCourse,
 }: HomePageProps) {
   return (
     <>
-      <SiteHeader onSignIn={onSignIn} />
+      <SiteHeader
+        onSignIn={onSignIn}
+        user={user}
+        onSignOut={onSignOut}
+        onProfile={onProfile}
+      />
       <main id="main-content">
         <Container>
           <HomeHero />
           <section className={styles.catalog} aria-label="Курсы тренировок">
-            <ul className={styles.grid}>
+            <CourseGrid>
               {courses.map((course, index) => (
                 <li key={course.id}>
                   <CourseCard
@@ -35,7 +48,7 @@ export default function HomePage({
                   />
                 </li>
               ))}
-            </ul>
+            </CourseGrid>
           </section>
           <ScrollToTop />
         </Container>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Avatar from '@/components/Avatar/Avatar';
 import Button from '@/components/Button/Button';
 import type { UserPreview } from '@/types/user';
 import styles from './UserMenu.module.css';
@@ -52,17 +53,7 @@ export default function UserMenu({
         aria-controls="user-menu"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <svg
-          className={styles.avatar}
-          width="42"
-          height="42"
-          viewBox="0 0 42 42"
-          aria-hidden="true"
-        >
-          <circle cx="21" cy="21" r="21" fill="#D9D9D9" />
-          <circle cx="21" cy="13" r="7" fill="white" />
-          <path d="M8 32c0-11 26-11 26 0-7 6-19 6-26 0Z" fill="white" />
-        </svg>
+        <Avatar />
         <span className={styles.name}>{user.name}</span>
         <svg
           width="14"

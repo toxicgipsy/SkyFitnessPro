@@ -4,7 +4,7 @@
   height: 310px;
   overflow: hidden;
   border-radius: 30px;
-  background: var(--course-accent);
+  background: var(--course-banner-color);
 }
 .title {
   position: relative;
@@ -20,7 +20,7 @@
   position: absolute;
   inset: 0 0 0 auto;
   display: block;
-  width: min(792px, 78%);
+  width: min(var(--course-banner-width), 78%);
 }
 .image {
   display: block;
@@ -31,6 +31,7 @@
 }
 @media (max-width: 767px) {
   .hero {
+    background: var(--course-accent);
     height: auto;
     aspect-ratio: 343 / 389;
   }

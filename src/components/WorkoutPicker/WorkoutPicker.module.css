@@ -1,0 +1,39 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 20px;
+  line-height: 26px;
+  text-decoration: none;
+}
+.link:hover {
+  color: #4b6d00;
+}
+.link > span:nth-child(2) {
+  flex: 1;
+}
+.number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  font-size: 18px;
+}
+.empty {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+}

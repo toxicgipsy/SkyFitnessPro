@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import type { CSSProperties } from 'react';
+import Button from '@/components/Button/Button';
+import CourseProgress from '@/components/CourseProgress/CourseProgress';
 import CourseBadge from '@/components/CourseBadge/CourseBadge';
 import type { CoursePreview } from '@/types/course';
 import styles from './CourseCard.module.css';
@@ -8,12 +10,19 @@ type CourseCardProps = {
   course: CoursePreview;
   loading?: 'eager' | 'lazy';
   onAddCourse?: (courseId: string) => void;
+  enrollment?: {
+    progress: number;
+    onRemove: () => void;
+    onStart: () => void;
+    isPending?: boolean;
+  };
 };
 
 export default function CourseCard({
   course,
   loading = 'lazy',
   onAddCourse,
+  enrollment,
 }: CourseCardProps) {
   return (
     <article
@@ -40,13 +49,17 @@ export default function CourseCard({
         <button
           className={styles.addButton}
           type="button"
-          aria-label={`Добавить курс «${course.title}»`}
-          onClick={() => onAddCourse?.(course.id)}
+          aria-label={`${enrollment ? 'Удалить' : 'Добавить'} курс «${course.title}»`}
+          title={enrollment ? 'Удалить курс' : 'Добавить курс'}
+          disabled={enrollment?.isPending}
+          onClick={
+            enrollment ? enrollment.onRemove : () => onAddCourse?.(course.id)
+          }
         >
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
             <circle cx="14" cy="14" r="14" fill="white" />
             <path
-              d="M14 7.5v13M7.5 14h13"
+              d={enrollment ? 'M7.5 14h13' : 'M14 7.5v13M7.5 14h13'}
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -69,6 +82,22 @@ export default function CourseCard({
           </CourseBadge>
           <CourseBadge icon="/icons/difficulty.svg">Сложность</CourseBadge>
         </ul>
+        {enrollment && (
+          <>
+            <CourseProgress value={enrollment.progress} />
+            <Button
+              className={styles.startButton}
+              disabled={enrollment.isPending}
+              onClick={enrollment.onStart}
+            >
+              {enrollment.progress >= 100
+                ? 'Начать заново'
+                : enrollment.progress > 0
+                  ? 'Продолжить'
+                  : 'Начать тренировки'}
+            </Button>
+          </>
+        )}
       </div>
     </article>
   );

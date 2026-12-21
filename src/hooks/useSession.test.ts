@@ -1,0 +1,38 @@
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { getProfile } from '@/api/profileApi';
+import { ApiError } from '@/api/client';
+import useSession from './useSession';
+
+jest.mock('@/api/profileApi');
+beforeEach(() => localStorage.clear());
+
+test('Восстанавливает пользователя по сохранённому токену и очищает сессию при выходе', async () => {
+  localStorage.setItem('skyfitnesspro.token', 'token');
+  jest.mocked(getProfile).mockResolvedValue({
+    email: 'user@example.com',
+    selectedCourses: ['yoga'],
+  });
+  const { result } = renderHook(() => useSession());
+  await waitFor(() => expect(result.current.status).toBe('authenticated'));
+  expect(result.current.user?.email).toBe('user@example.com');
+  act(() => result.current.removeSelectedCourse('yoga'));
+  expect(result.current.user?.selectedCourses).toEqual([]);
+  act(() => result.current.signOut());
+  expect(localStorage.getItem('skyfitnesspro.token')).toBeNull();
+  expect(result.current.status).toBe('guest');
+  expect(result.current.user).toBeNull();
+});
+
+test('Просроченный токен удаляется, ошибка сервера допускает повторную загрузку', async () => {
+  localStorage.setItem('skyfitnesspro.token', 'token');
+  jest
+    .mocked(getProfile)
+    .mockRejectedValueOnce(new ApiError('Сервер недоступен', 503))
+    .mockRejectedValueOnce(new ApiError('Сессия истекла', 401));
+  const { result } = renderHook(() => useSession());
+  await waitFor(() => expect(result.current.status).toBe('error'));
+  expect(localStorage.getItem('skyfitnesspro.token')).toBe('token');
+  act(() => result.current.retry());
+  await waitFor(() => expect(result.current.status).toBe('guest'));
+  expect(localStorage.getItem('skyfitnesspro.token')).toBeNull();
+});

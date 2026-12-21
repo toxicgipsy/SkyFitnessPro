@@ -9,6 +9,10 @@ export type CoursePreview = {
 
 export type CourseDetails = CoursePreview & {
   banner?: string;
+  bannerWidth?: number;
+  bannerColor?: string;
   fitting?: string[];
   directions?: string[];
 };
+
+export type EnrolledCourse = { course: CoursePreview; progress: number };

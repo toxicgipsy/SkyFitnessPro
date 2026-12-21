@@ -42,7 +42,7 @@
   transition: transform 150ms ease;
 }
 
-.addButton:hover svg {
+.addButton:enabled:hover svg {
   transform: scale(1.1);
 }
 
@@ -114,4 +114,15 @@
 .titleLink:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.startButton {
+  width: 100%;
+  margin-top: 40px;
+  padding-inline: 12px;
+  white-space: normal;
+}
+.addButton:disabled {
+  cursor: default;
+  opacity: 0.5;
 }
