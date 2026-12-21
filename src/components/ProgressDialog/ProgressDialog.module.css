@@ -1,0 +1,53 @@
+.dialog {
+  width: 426px;
+  padding: 40px;
+}
+.title {
+  margin-bottom: 48px;
+  font-size: 32px;
+  line-height: 38px;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: min(348px, calc(100dvh - 285px));
+  padding-right: 20px;
+  overflow-y: auto;
+  scrollbar-color: #000 #f7f7f7;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+.fields::-webkit-scrollbar {
+  width: 6px;
+}
+.fields::-webkit-scrollbar-track {
+  border-radius: 10px;
+  background: #f7f7f7;
+}
+.fields::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #000;
+}
+.save {
+  width: 100%;
+  margin-top: 34px;
+}
+.error {
+  margin: 16px 0 0;
+  color: #ff003d;
+  font-size: 14px;
+  line-height: 18px;
+}
+@media (max-width: 767px) {
+  .dialog {
+    padding: 30px;
+  }
+  .title {
+    margin-bottom: 30px;
+  }
+  .fields {
+    padding-right: 14px;
+    max-height: min(348px, calc(100dvh - 245px));
+  }
+}

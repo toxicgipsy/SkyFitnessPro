@@ -10,6 +10,10 @@ type CourseCardProps = {
   course: CoursePreview;
   loading?: 'eager' | 'lazy';
   onAddCourse?: (courseId: string) => void;
+  isAdded?: boolean;
+  isAdding?: boolean;
+  detailsHref?: string;
+  onOpenCourse?: () => void;
   enrollment?: {
     progress: number;
     onRemove: () => void;
@@ -22,11 +26,27 @@ export default function CourseCard({
   course,
   loading = 'lazy',
   onAddCourse,
+  isAdded = false,
+  isAdding = false,
+  detailsHref,
+  onOpenCourse,
   enrollment,
 }: CourseCardProps) {
   const [params] = useSearchParams();
   const previewMode = params.get('preview');
-  const detailsPath = `/courses/${course.id}${previewMode === 'guest' || previewMode === 'member' ? `?preview=${previewMode}` : ''}`;
+  const defaultDetailsPath = `/courses/${course.id}${previewMode === 'guest' || previewMode === 'member' ? `?preview=${previewMode}` : ''}`;
+  const detailsPath = detailsHref ?? defaultDetailsPath;
+  const cover = (
+    <img
+      className={styles.image}
+      src={course.image}
+      alt=""
+      width="360"
+      height="325"
+      loading={loading}
+      decoding="async"
+    />
+  );
   return (
     <article
       className={`${styles.card} ${enrollment ? styles.enrolled : ''}`}
@@ -34,27 +54,42 @@ export default function CourseCard({
       style={{ '--course-accent': course.accentColor } as CSSProperties}
     >
       <div className={styles.media}>
-        <Link
-          to={detailsPath}
-          aria-label={`О курсе «${course.title}»`}
-          className={styles.imageLink}
-        >
-          <img
-            className={styles.image}
-            src={course.image}
-            alt=""
-            width="360"
-            height="325"
-            loading={loading}
-            decoding="async"
-          />
-        </Link>
+        {onOpenCourse ? (
+          <button
+            type="button"
+            className={styles.imageLink}
+            aria-label={`Выбрать тренировку курса «${course.title}»`}
+            onClick={onOpenCourse}
+          >
+            {cover}
+          </button>
+        ) : (
+          <Link
+            to={detailsPath}
+            aria-label={`О курсе «${course.title}»`}
+            className={styles.imageLink}
+          >
+            {cover}
+          </Link>
+        )}
         <button
           className={styles.addButton}
           type="button"
-          aria-label={`${enrollment ? 'Удалить' : 'Добавить'} курс «${course.title}»`}
-          title={enrollment ? 'Удалить курс' : 'Добавить курс'}
-          disabled={enrollment?.isPending}
+          aria-label={
+            isAdded
+              ? `Курс «${course.title}» уже добавлен`
+              : `${enrollment ? 'Удалить' : 'Добавить'} курс «${course.title}»`
+          }
+          title={
+            isAdded
+              ? 'Курс уже добавлен'
+              : enrollment
+                ? 'Удалить курс'
+                : 'Добавить курс'
+          }
+          data-added={isAdded || undefined}
+          aria-busy={isAdding || undefined}
+          disabled={enrollment?.isPending || isAdded || isAdding}
           onClick={
             enrollment ? enrollment.onRemove : () => onAddCourse?.(course.id)
           }
@@ -62,7 +97,13 @@ export default function CourseCard({
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
             <circle cx="14" cy="14" r="14" fill="white" />
             <path
-              d={enrollment ? 'M7.5 14h13' : 'M14 7.5v13M7.5 14h13'}
+              d={
+                isAdded
+                  ? 'm7 14 5 5 9-10'
+                  : enrollment
+                    ? 'M7.5 14h13'
+                    : 'M14 7.5v13M7.5 14h13'
+              }
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -72,9 +113,19 @@ export default function CourseCard({
       </div>
       <div className={styles.body}>
         <h2 id={`course-${course.id}`} className={styles.title}>
-          <Link className={styles.titleLink} to={detailsPath}>
-            {course.title}
-          </Link>
+          {onOpenCourse ? (
+            <button
+              type="button"
+              className={styles.titleLink}
+              onClick={onOpenCourse}
+            >
+              {course.title}
+            </button>
+          ) : (
+            <Link className={styles.titleLink} to={detailsPath}>
+              {course.title}
+            </Link>
+          )}
         </h2>
         <ul className={styles.badges} aria-label="О курсе">
           <CourseBadge icon="/icons/calendar.svg">

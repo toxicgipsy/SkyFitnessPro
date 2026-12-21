@@ -11,7 +11,7 @@
   box-shadow: 0 4px 67px rgb(0 0 0 / 12%);
 }
 .dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(0 0 0 / 20%);
 }
 .close {
   position: absolute;
@@ -43,4 +43,15 @@
     font-size: 24px;
     line-height: 29px;
   }
+}
+
+.hiddenTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

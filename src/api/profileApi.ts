@@ -43,14 +43,35 @@ export const getCourseWorkouts = (
   signal?: AbortSignal,
 ): Promise<ApiWorkout[]> =>
   request(`/courses/${encodeURIComponent(id)}/workouts`, { token, signal });
-export const getCourseProgress = (
+export const getCourseProgress = async (
   id: string,
   token: string,
   signal?: AbortSignal,
-): Promise<ApiCourseProgress> =>
-  request(`/users/me/progress?courseId=${encodeURIComponent(id)}`, {
+): Promise<ApiCourseProgress> => {
+  const data = await request<Partial<ApiCourseProgress>>(
+    `/users/me/progress?courseId=${encodeURIComponent(id)}`,
+    { token, signal },
+  );
+  return {
+    courseId: data.courseId ?? id,
+    courseCompleted: data.courseCompleted ?? false,
+    workoutsProgress: (data.workoutsProgress ?? []).map((item) => ({
+      ...item,
+      workoutCompleted: item.workoutCompleted ?? false,
+      progressData: item.progressData ?? [],
+    })),
+  };
+};
+export const addCourse = (
+  id: string,
+  token: string,
+  signal?: AbortSignal,
+): Promise<{ message: string }> =>
+  request('/users/me/courses', {
+    method: 'POST',
     token,
     signal,
+    body: JSON.stringify({ courseId: id }),
   });
 export const removeCourse = (
   id: string,

@@ -1,76 +1,67 @@
 .main {
   margin-top: 50px;
-  padding-bottom: 80px;
-}
-.back {
-  display: inline-block;
-  margin-bottom: 24px;
-  font-size: 18px;
-  text-underline-offset: 4px;
+  padding-bottom: 240px;
 }
 .title {
   margin: 0 0 40px;
-  font-size: 40px;
+  font-size: 60px;
   font-weight: 500;
-  line-height: 48px;
-}
-.video,
-.videoEmpty {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: 30px;
-  background: #18191f;
-}
-.videoEmpty {
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  color: #fff;
-  text-align: center;
+  line-height: 64px;
+  overflow-wrap: anywhere;
 }
 .exercises {
   margin-top: 40px;
-  padding: 30px;
+  padding: 40px;
   border-radius: 30px;
   background: #fff;
   box-shadow: 0 4px 67px rgb(0 0 0 / 8%);
 }
 .exercises h2 {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   font-size: 32px;
   font-weight: 500;
+  line-height: 38px;
 }
-.exercise {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 20px;
-  font-size: 22px;
-  line-height: 28px;
+.grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(var(--exercise-columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--exercise-rows), auto);
+  gap: 20px 60px;
 }
-.exercise small {
-  display: block;
-  margin-top: 8px;
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 22px;
-}
-.exercise input {
-  width: 100px;
-  max-width: 35%;
+.progress {
+  margin-top: 0;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid #aaa;
-  border-radius: 12px;
-  color: #000;
-  background: #fff;
-  font-size: 18px;
 }
-.error {
-  color: #b42318;
+.progress label {
+  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.update {
+  width: 320px;
+  max-width: 100%;
+  margin-top: 40px;
+  padding-inline: 12px;
+  white-space: normal;
+}
+.empty {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .grid {
+    column-gap: 30px;
+  }
+  .exercises {
+    padding: 32px;
+  }
+  .title {
+    font-size: 48px;
+    line-height: 54px;
+  }
 }
 @media (max-width: 767px) {
   .main {
@@ -78,32 +69,25 @@
     padding-bottom: 40px;
   }
   .title {
-    margin-bottom: 24px;
-    font-size: 28px;
-    line-height: 34px;
-  }
-  .video,
-  .videoEmpty {
-    border-radius: 20px;
+    margin-bottom: 21px;
+    font-size: 24px;
+    line-height: 28px;
   }
   .exercises {
     margin-top: 24px;
-    padding: 24px;
+    padding: 30px;
   }
   .exercises h2 {
-    font-size: 24px;
+    font-size: 32px;
+    line-height: 35px;
   }
-  .exercise {
-    gap: 16px;
-    font-size: 18px;
-    line-height: 24px;
+  .grid {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 24px;
   }
-  .exercise input {
-    width: 80px;
-  }
-  .exercises button {
+  .update {
     width: 100%;
-    padding-inline: 12px;
-    white-space: normal;
   }
 }

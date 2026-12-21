@@ -66,3 +66,24 @@ test('Макет с пользователем показывает меню и 
   expect(trigger).toHaveAttribute('aria-expanded', 'false');
   expect(trigger).toHaveFocus();
 });
+
+test('Выход с закрытой страницы очищает токен и оставляет пользователя на главной', async () => {
+  localStorage.setItem('skyfitnesspro.token', 'token');
+  const { getProfile } = await import('@/api/profileApi');
+  jest
+    .mocked(getProfile)
+    .mockResolvedValue({ email: 'user@example.com', selectedCourses: [] });
+  render(
+    <MemoryRouter initialEntries={['/profile']}>
+      <App />
+    </MemoryRouter>,
+  );
+  fireEvent.click(await screen.findByRole('button', { name: 'Выйти' }));
+  expect(
+    await screen.findByRole('heading', {
+      name: 'Начните заниматься спортом и улучшите качество жизни',
+    }),
+  ).toBeVisible();
+  expect(localStorage.getItem('skyfitnesspro.token')).toBeNull();
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});

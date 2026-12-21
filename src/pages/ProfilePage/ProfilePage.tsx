@@ -16,6 +16,7 @@ type ProfilePageProps = {
   onSignOut: () => void;
   onRemoveCourse: (courseId: string) => void;
   onStartWorkout: (courseId: string) => void;
+  onOpenCourse: (courseId: string) => void;
   pendingCourseId?: string;
   error?: string;
   onRetry?: () => void;
@@ -27,6 +28,7 @@ export default function ProfilePage({
   onSignOut,
   onRemoveCourse,
   onStartWorkout,
+  onOpenCourse,
   pendingCourseId,
   error,
   onRetry,
@@ -57,6 +59,7 @@ export default function ProfilePage({
                     <CourseCard
                       course={course}
                       loading={index < 3 ? 'eager' : 'lazy'}
+                      onOpenCourse={() => onOpenCourse(course.id)}
                       enrollment={{
                         progress,
                         onRemove: () => onRemoveCourse(course.id),

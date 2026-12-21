@@ -53,11 +53,10 @@ test('Продолжение открывает список тренирово�
   fireEvent.click(screen.getByRole('button', { name: 'Продолжить' }));
   const dialog = screen.getByRole('dialog', { name: 'Выберите тренировку' });
   expect(
-    within(dialog).getByRole('link', { name: /Тренировка 1/ }),
-  ).toHaveAttribute(
-    'href',
-    '/courses/yoga/workouts/preview-workout?preview=member',
-  );
+    within(dialog).getByRole('radio', { name: /Асаны стоя/ }),
+  ).toBeChecked();
+  expect(within(dialog).getAllByRole('radio')).toHaveLength(5);
+  expect(within(dialog).getByRole('button', { name: 'Начать' })).toBeEnabled();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Закрыть окно' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });

@@ -3,6 +3,9 @@ import styles from './CourseJoin.module.css';
 
 type CourseJoinProps = {
   isAuthenticated?: boolean;
+  isAdded?: boolean;
+  isPending?: boolean;
+  onOpenCourse?: () => void;
   onSignIn?: () => void;
   onAddCourse?: () => void;
 };
@@ -17,6 +20,9 @@ const benefits = [
 
 export default function CourseJoin({
   isAuthenticated = false,
+  isAdded = false,
+  isPending = false,
+  onOpenCourse,
   onSignIn,
   onAddCourse,
 }: CourseJoinProps) {
@@ -50,9 +56,18 @@ export default function CourseJoin({
         </ul>
         <Button
           className={styles.button}
-          onClick={isAuthenticated ? onAddCourse : onSignIn}
+          disabled={isPending}
+          onClick={
+            isAdded ? onOpenCourse : isAuthenticated ? onAddCourse : onSignIn
+          }
         >
-          {isAuthenticated ? 'Добавить курс' : 'Войдите, чтобы добавить курс'}
+          {isPending
+            ? 'Добавляем…'
+            : isAdded
+              ? 'Начать тренировки'
+              : isAuthenticated
+                ? 'Добавить курс'
+                : 'Войдите, чтобы добавить курс'}
         </Button>
       </div>
     </section>

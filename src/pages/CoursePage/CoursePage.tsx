@@ -11,6 +11,9 @@ import styles from './CoursePage.module.css';
 
 type CoursePageProps = {
   course: CourseDetails;
+  isAdded?: boolean;
+  isPending?: boolean;
+  onOpenCourse?: () => void;
   user?: UserPreview;
   onSignIn?: () => void;
   onAddCourse?: () => void;
@@ -20,6 +23,9 @@ type CoursePageProps = {
 
 export default function CoursePage({
   course,
+  isAdded,
+  isPending,
+  onOpenCourse,
   user,
   onSignIn,
   onAddCourse,
@@ -44,6 +50,9 @@ export default function CoursePage({
           )}
           <CourseJoin
             isAuthenticated={Boolean(user)}
+            isAdded={isAdded}
+            isPending={isPending}
+            onOpenCourse={onOpenCourse}
             onSignIn={onSignIn}
             onAddCourse={onAddCourse}
           />

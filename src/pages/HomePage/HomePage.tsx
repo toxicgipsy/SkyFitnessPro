@@ -13,6 +13,9 @@ import styles from './HomePage.module.css';
 
 type HomePageProps = {
   courses?: CoursePreview[];
+  selectedCourseIds?: string[];
+  addingCourseId?: string;
+  sessionLoading?: boolean;
   isLoading?: boolean;
   error?: string;
   onRetry?: () => void;
@@ -25,6 +28,9 @@ type HomePageProps = {
 
 export default function HomePage({
   courses = previewCourses,
+  selectedCourseIds = [],
+  addingCourseId,
+  sessionLoading,
   isLoading = false,
   error,
   onRetry,
@@ -71,6 +77,15 @@ export default function HomePage({
                         course={course}
                         loading={index < 3 ? 'eager' : 'lazy'}
                         onAddCourse={onAddCourse}
+                        isAdded={selectedCourseIds.includes(course.id)}
+                        isAdding={
+                          addingCourseId === course.id || sessionLoading
+                        }
+                        detailsHref={
+                          selectedCourseIds.includes(course.id)
+                            ? `/profile?course=${encodeURIComponent(course.id)}`
+                            : undefined
+                        }
                       />
                     </li>
                   ))}

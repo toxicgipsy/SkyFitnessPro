@@ -6,12 +6,8 @@ import {
   profilePreviewCourses,
   profilePreviewUser,
 } from '@/data/profilePreview';
-import type { ApiWorkout } from '@/types/api';
+import { previewWorkouts } from '@/data/workoutPreview';
 import ProfilePage from './ProfilePage';
-
-const previewWorkouts: ApiWorkout[] = [
-  { _id: 'preview-workout', name: 'Тренировка 1', video: '', exercises: [] },
-];
 
 export default function ProfilePreview({
   onSignOut,
@@ -30,6 +26,7 @@ export default function ProfilePreview({
         onRemoveCourse={(id) =>
           setCourses((items) => items.filter((item) => item.course.id !== id))
         }
+        onOpenCourse={setActiveId}
         onStartWorkout={(id) => {
           if (courses.find((item) => item.course.id === id)?.progress === 100)
             setResetId(id);
@@ -40,6 +37,9 @@ export default function ProfilePreview({
         <WorkoutPicker
           courseId={activeId}
           workouts={previewWorkouts}
+          completedWorkoutIds={
+            activeId === 'yoga' ? ['preview-1', 'preview-2'] : []
+          }
           isPreview
           onClose={() => setActiveId(undefined)}
         />

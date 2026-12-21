@@ -42,3 +42,28 @@ test('Отклоняет неожиданный ответ до попадани
     message: 'Сервер вернул некорректные данные профиля. Попробуйте ещё раз.',
   });
 });
+
+test('Дополняет пустой прогресс нового курса значениями по умолчанию', async () => {
+  const { getCourseProgress } = await import('./profileApi');
+  fetchMock.mockResolvedValue({
+    ok: true,
+    json: async () => ({ courseId: 'yoga' }),
+  } as Response);
+  await expect(getCourseProgress('yoga', 'token')).resolves.toEqual({
+    courseId: 'yoga',
+    courseCompleted: false,
+    workoutsProgress: [],
+  });
+});
+test('Дополняет пустой прогресс новой тренировки', async () => {
+  const { getWorkoutProgress } = await import('./workoutApi');
+  fetchMock.mockResolvedValue({
+    ok: true,
+    json: async () => ({ workoutId: 'lesson' }),
+  } as Response);
+  await expect(getWorkoutProgress('yoga', 'lesson', 'token')).resolves.toEqual({
+    workoutId: 'lesson',
+    workoutCompleted: false,
+    progressData: [],
+  });
+});

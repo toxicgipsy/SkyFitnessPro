@@ -7,12 +7,16 @@ import {
   removeCourse,
   resetCourse,
 } from '@/api/profileApi';
+import { orderWorkouts } from '@/utils/workout';
 import { calculateCourseProgress } from '@/utils/courseProgress';
 import { toCoursePreview } from '@/utils/coursePresentation';
 import type { ApiWorkout } from '@/types/api';
 import type { EnrolledCourse } from '@/types/course';
 
-export type LoadedCourse = EnrolledCourse & { workouts: ApiWorkout[] };
+export type LoadedCourse = EnrolledCourse & {
+  workouts: ApiWorkout[];
+  completedWorkoutIds: string[];
+};
 
 export default function useMyCourses(
   ids: string[],
@@ -42,7 +46,12 @@ export default function useMyCourses(
         ]);
         return {
           course: toCoursePreview(course),
-          workouts,
+          workouts: orderWorkouts(workouts, course.workouts),
+          completedWorkoutIds: progress.courseCompleted
+            ? workouts.map((item) => item._id)
+            : progress.workoutsProgress
+                .filter((item) => item.workoutCompleted)
+                .map((item) => item.workoutId),
           progress: calculateCourseProgress(workouts, progress),
         };
       }),
@@ -83,7 +92,9 @@ export default function useMyCourses(
         action === 'remove'
           ? items.filter((item) => item.course.id !== id)
           : items.map((item) =>
-              item.course.id === id ? { ...item, progress: 0 } : item,
+              item.course.id === id
+                ? { ...item, progress: 0, completedWorkoutIds: [] }
+                : item,
             ),
       );
       return true;

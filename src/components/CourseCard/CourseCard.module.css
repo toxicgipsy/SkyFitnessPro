@@ -132,3 +132,17 @@
     padding-bottom: 14px;
   }
 }
+
+button.imageLink,
+button.titleLink {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.addButton[data-added] {
+  opacity: 1;
+}

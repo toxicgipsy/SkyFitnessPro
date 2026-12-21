@@ -26,7 +26,7 @@ export default function useSession() {
   const [attempt, setAttempt] = useState(0);
   const token = session.token;
   useEffect(() => {
-    if (!token) return;
+    if (!token || session.status !== 'loading') return;
     const controller = new AbortController();
     getProfile(token, controller.signal)
       .then((user) => {
@@ -54,7 +54,7 @@ export default function useSession() {
           });
       });
     return () => controller.abort();
-  }, [token, attempt]);
+  }, [token, attempt, session.status]);
   const signOut = useCallback(() => {
     try {
       localStorage.removeItem(tokenKey);
@@ -80,9 +80,47 @@ export default function useSession() {
         : null,
     }));
   }, []);
-  const signIn = useCallback((nextToken: string) => {
-    localStorage.setItem(tokenKey, nextToken);
-    setSession({ status: 'loading', token: nextToken, user: null, error: '' });
+  const signIn = useCallback(
+    async (nextToken: string, signal?: AbortSignal) => {
+      const user = await getProfile(nextToken, signal);
+      if (signal?.aborted)
+        throw new DOMException('Запрос отменён', 'AbortError');
+      try {
+        localStorage.setItem(tokenKey, nextToken);
+      } catch {
+        throw new Error(
+          'Не удалось сохранить вход в браузере. Проверьте настройки хранилища.',
+        );
+      }
+      setSession({
+        status: 'authenticated',
+        token: nextToken,
+        user,
+        error: '',
+      });
+      return user;
+    },
+    [],
+  );
+  const addSelectedCourse = useCallback((courseId: string) => {
+    setSession((current) =>
+      current.user && !current.user.selectedCourses.includes(courseId)
+        ? {
+            ...current,
+            user: {
+              ...current.user,
+              selectedCourses: [...current.user.selectedCourses, courseId],
+            },
+          }
+        : current,
+    );
   }, []);
-  return { ...session, signIn, signOut, retry, removeSelectedCourse };
+  return {
+    ...session,
+    signIn,
+    signOut,
+    retry,
+    removeSelectedCourse,
+    addSelectedCourse,
+  };
 }

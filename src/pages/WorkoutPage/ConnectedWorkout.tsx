@@ -2,8 +2,14 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/Button/Button';
 import Container from '@/components/Container/Container';
 import ProfileLoading from '@/components/ProfileLoading/ProfileLoading';
-import { request, isSessionError } from '@/api/client';
-import type { ApiWorkout, ApiWorkoutProgress } from '@/types/api';
+import { ApiError, isSessionError } from '@/api/client';
+import { getCourse } from '@/api/profileApi';
+import {
+  getWorkout,
+  getWorkoutProgress,
+  saveWorkoutProgress,
+} from '@/api/workoutApi';
+import type { ApiCourse, ApiWorkout, ApiWorkoutProgress } from '@/types/api';
 import type { UserPreview } from '@/types/user';
 import WorkoutPage from './WorkoutPage';
 
@@ -23,6 +29,7 @@ export default function ConnectedWorkout({
   onSignOut,
 }: ConnectedWorkoutProps) {
   const [data, setData] = useState<{
+    course: ApiCourse;
     workout: ApiWorkout;
     progress: ApiWorkoutProgress;
   }>();
@@ -31,17 +38,18 @@ export default function ConnectedWorkout({
   useEffect(() => {
     const controller = new AbortController();
     Promise.all([
-      request<ApiWorkout>(`/workouts/${encodeURIComponent(workoutId)}`, {
-        token,
-        signal: controller.signal,
-      }),
-      request<ApiWorkoutProgress>(
-        `/users/me/progress?courseId=${encodeURIComponent(courseId)}&workoutId=${encodeURIComponent(workoutId)}`,
-        { token, signal: controller.signal },
-      ),
+      getCourse(courseId, controller.signal),
+      getWorkout(workoutId, token, controller.signal),
+      getWorkoutProgress(courseId, workoutId, token, controller.signal),
     ])
-      .then(([workout, progress]) => {
-        if (!controller.signal.aborted) setData({ workout, progress });
+      .then(([course, workout, progress]) => {
+        if (controller.signal.aborted) return;
+        if (!course.workouts.includes(workoutId))
+          throw new ApiError(
+            'Тренировка не относится к выбранному курсу.',
+            404,
+          );
+        setData({ course, workout, progress });
       })
       .catch((reason: unknown) => {
         if (controller.signal.aborted) return;
@@ -75,15 +83,21 @@ export default function ConnectedWorkout({
   if (!data) return <ProfileLoading heading="Тренировка" />;
   return (
     <WorkoutPage
+      key={workoutId}
       workout={data.workout}
+      courseTitle={data.course.nameRU}
+      workoutNumber={data.course.workouts.indexOf(workoutId) + 1}
       initialProgress={data.progress.progressData}
       user={user}
       onSignOut={onSignOut}
-      onSave={async (progressData) => {
+      onSave={async (progressData, signal) => {
         try {
-          await request(
-            `/courses/${encodeURIComponent(courseId)}/workouts/${encodeURIComponent(workoutId)}`,
-            { method: 'PATCH', token, body: JSON.stringify({ progressData }) },
+          await saveWorkoutProgress(
+            courseId,
+            workoutId,
+            progressData,
+            token,
+            signal,
           );
         } catch (reason) {
           if (isSessionError(reason)) onSignOut();

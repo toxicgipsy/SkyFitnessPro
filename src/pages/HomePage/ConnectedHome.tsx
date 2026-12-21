@@ -7,6 +7,11 @@ type ConnectedHomeProps = {
   user?: UserPreview;
   onSignOut: () => void;
   onProfile: () => void;
+  onSignIn: () => void;
+  onAddCourse: (id: string) => void;
+  selectedCourseIds?: string[];
+  addingCourseId?: string;
+  sessionLoading?: boolean;
 };
 
 export default function ConnectedHome({
@@ -14,6 +19,11 @@ export default function ConnectedHome({
   user,
   onSignOut,
   onProfile,
+  onSignIn,
+  onAddCourse,
+  selectedCourseIds,
+  addingCourseId,
+  sessionLoading,
 }: ConnectedHomeProps) {
   const { courses, isLoading, error, retry } = useCatalog(isPreview);
   return (
@@ -25,6 +35,11 @@ export default function ConnectedHome({
       user={user}
       onSignOut={onSignOut}
       onProfile={onProfile}
+      onSignIn={onSignIn}
+      onAddCourse={onAddCourse}
+      selectedCourseIds={selectedCourseIds}
+      addingCourseId={addingCourseId}
+      sessionLoading={sessionLoading}
     />
   );
 }

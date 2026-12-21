@@ -11,6 +11,7 @@ type ConnectedProfileProps = {
   user: ApiUser;
   token: string;
   onSignOut: () => void;
+  initialCourseId?: string;
   onCourseRemoved?: (courseId: string) => void;
 };
 
@@ -19,10 +20,11 @@ export default function ConnectedProfile({
   token,
   onSignOut,
   onCourseRemoved,
+  initialCourseId,
 }: ConnectedProfileProps) {
   const { courses, isLoading, error, pendingCourseId, retry, updateCourse } =
     useMyCourses(user.selectedCourses, token, onSignOut);
-  const [activeId, setActiveId] = useState<string>();
+  const [activeId, setActiveId] = useState<string | undefined>(initialCourseId);
   const [resetId, setResetId] = useState<string>();
   const active = courses.find((item) => item.course.id === activeId);
   const profile = { name: user.email.split('@')[0], email: user.email };
@@ -41,6 +43,7 @@ export default function ConnectedProfile({
             if (success) onCourseRemoved?.(id);
           });
         }}
+        onOpenCourse={setActiveId}
         onStartWorkout={(id) => {
           if (courses.find((item) => item.course.id === id)?.progress === 100)
             setResetId(id);
@@ -51,6 +54,8 @@ export default function ConnectedProfile({
         <WorkoutPicker
           courseId={active.course.id}
           workouts={active.workouts}
+          courseTitle={active.course.title}
+          completedWorkoutIds={active.completedWorkoutIds}
           onClose={() => setActiveId(undefined)}
         />
       )}
