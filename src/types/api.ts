@@ -1,5 +1,6 @@
 export type ApiUser = { email: string; selectedCourses: string[] };
 export type ApiCourse = {
+  order?: number;
   _id: string;
   nameRU: string;
   nameEN: string;

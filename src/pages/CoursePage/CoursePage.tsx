@@ -1,5 +1,6 @@
 import Container from '@/components/Container/Container';
 import SiteHeader from '@/components/SiteHeader/SiteHeader';
+import CourseDescription from '@/components/CourseDescription/CourseDescription';
 import CourseHero from '@/components/CourseHero/CourseHero';
 import CourseSuitability from '@/components/CourseSuitability/CourseSuitability';
 import CourseDirections from '@/components/CourseDirections/CourseDirections';
@@ -38,6 +39,9 @@ export default function CoursePage({
           <CourseHero course={course} />
           {course.fitting && <CourseSuitability items={course.fitting} />}
           {course.directions && <CourseDirections items={course.directions} />}
+          {course.description && (
+            <CourseDescription text={course.description} />
+          )}
           <CourseJoin
             isAuthenticated={Boolean(user)}
             onSignIn={onSignIn}

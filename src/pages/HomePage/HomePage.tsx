@@ -1,4 +1,6 @@
 import Container from '@/components/Container/Container';
+import Button from '@/components/Button/Button';
+import CourseSkeleton from '@/components/CourseSkeleton/CourseSkeleton';
 import CourseGrid from '@/components/CourseGrid/CourseGrid';
 import CourseCard from '@/components/CourseCard/CourseCard';
 import HomeHero from '@/components/HomeHero/HomeHero';
@@ -11,6 +13,9 @@ import styles from './HomePage.module.css';
 
 type HomePageProps = {
   courses?: CoursePreview[];
+  isLoading?: boolean;
+  error?: string;
+  onRetry?: () => void;
   user?: UserPreview;
   onSignOut?: () => void;
   onProfile?: () => void;
@@ -20,6 +25,9 @@ type HomePageProps = {
 
 export default function HomePage({
   courses = previewCourses,
+  isLoading = false,
+  error,
+  onRetry,
   user,
   onSignOut,
   onProfile,
@@ -38,17 +46,37 @@ export default function HomePage({
         <Container>
           <HomeHero />
           <section className={styles.catalog} aria-label="Курсы тренировок">
-            <CourseGrid>
-              {courses.map((course, index) => (
-                <li key={course.id}>
-                  <CourseCard
-                    course={course}
-                    loading={index < 3 ? 'eager' : 'lazy'}
-                    onAddCourse={onAddCourse}
-                  />
-                </li>
-              ))}
-            </CourseGrid>
+            {error && (
+              <div className={styles.error}>
+                <p role="alert">{error}</p>
+                <Button onClick={onRetry}>Повторить загрузку</Button>
+              </div>
+            )}
+            {isLoading ? (
+              <div role="status" aria-label="Загрузка курсов" aria-busy="true">
+                <CourseGrid>
+                  {[0, 1, 2, 3, 4].map((id) => (
+                    <li key={id}>
+                      <CourseSkeleton />
+                    </li>
+                  ))}
+                </CourseGrid>
+              </div>
+            ) : (
+              !error && (
+                <CourseGrid>
+                  {courses.map((course, index) => (
+                    <li key={course.id}>
+                      <CourseCard
+                        course={course}
+                        loading={index < 3 ? 'eager' : 'lazy'}
+                        onAddCourse={onAddCourse}
+                      />
+                    </li>
+                  ))}
+                </CourseGrid>
+              )
+            )}
           </section>
           <ScrollToTop />
         </Container>

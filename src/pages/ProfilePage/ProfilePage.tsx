@@ -4,6 +4,7 @@ import Button from '@/components/Button/Button';
 import CourseCard from '@/components/CourseCard/CourseCard';
 import CourseGrid from '@/components/CourseGrid/CourseGrid';
 import ProfileSummary from '@/components/ProfileSummary/ProfileSummary';
+import ScrollToTop from '@/components/ScrollToTop/ScrollToTop';
 import SiteHeader from '@/components/SiteHeader/SiteHeader';
 import type { EnrolledCourse } from '@/types/course';
 import type { UserPreview } from '@/types/user';
@@ -75,6 +76,9 @@ export default function ProfilePage({
               )
             )}
           </section>
+          <div className={styles.toTop}>
+            <ScrollToTop />
+          </div>
         </Container>
       </main>
     </>

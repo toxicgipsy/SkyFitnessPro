@@ -1,8 +1,14 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
+import { getCourses } from '@/api/coursesApi';
+import { apiCourses } from '@/test/fixtures/apiCourses';
 import App from '@/app/App';
 
-beforeEach(() => localStorage.clear());
+jest.mock('@/api/coursesApi');
+beforeEach(() => {
+  localStorage.clear();
+  jest.mocked(getCourses).mockResolvedValue(apiCourses);
+});
 
 function openProfile() {
   render(
@@ -71,7 +77,7 @@ test('Начало заново требует подтверждения и с�
   ).toBeVisible();
 });
 
-test('Гость не получает доступ к настоящему профилю', () => {
+test('Гость не получает доступ к настоящему профилю', async () => {
   render(
     <MemoryRouter initialEntries={['/profile']}>
       <App />
@@ -82,6 +88,9 @@ test('Гость не получает доступ к настоящему пр
       level: 1,
       name: 'Начните заниматься спортом и улучшите качество жизни',
     }),
+  ).toBeVisible();
+  expect(
+    await screen.findByRole('link', { name: 'О курсе «Йога»' }),
   ).toBeVisible();
   expect(screen.queryByText('Логин: sergey.petrov96')).not.toBeInTheDocument();
 });

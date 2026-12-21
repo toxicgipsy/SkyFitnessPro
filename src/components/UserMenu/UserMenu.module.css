@@ -61,3 +61,9 @@
     width: min(266px, calc(100vw - 32px));
   }
 }
+
+@media (max-width: 767px) {
+  .trigger > svg:last-child {
+    width: 10px;
+  }
+}

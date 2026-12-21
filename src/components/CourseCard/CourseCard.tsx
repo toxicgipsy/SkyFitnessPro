@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import type { CSSProperties } from 'react';
 import Button from '@/components/Button/Button';
 import CourseProgress from '@/components/CourseProgress/CourseProgress';
@@ -24,15 +24,18 @@ export default function CourseCard({
   onAddCourse,
   enrollment,
 }: CourseCardProps) {
+  const [params] = useSearchParams();
+  const previewMode = params.get('preview');
+  const detailsPath = `/courses/${course.id}${previewMode === 'guest' || previewMode === 'member' ? `?preview=${previewMode}` : ''}`;
   return (
     <article
-      className={styles.card}
+      className={`${styles.card} ${enrollment ? styles.enrolled : ''}`}
       aria-labelledby={`course-${course.id}`}
       style={{ '--course-accent': course.accentColor } as CSSProperties}
     >
       <div className={styles.media}>
         <Link
-          to={`/courses/${course.id}`}
+          to={detailsPath}
           aria-label={`О курсе «${course.title}»`}
           className={styles.imageLink}
         >
@@ -69,7 +72,7 @@ export default function CourseCard({
       </div>
       <div className={styles.body}>
         <h2 id={`course-${course.id}`} className={styles.title}>
-          <Link className={styles.titleLink} to={`/courses/${course.id}`}>
+          <Link className={styles.titleLink} to={detailsPath}>
             {course.title}
           </Link>
         </h2>

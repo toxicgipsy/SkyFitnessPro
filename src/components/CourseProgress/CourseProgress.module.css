@@ -30,3 +30,9 @@
   border-radius: 50px;
   background: #00c1ff;
 }
+
+@media (max-width: 767px) {
+  .label {
+    margin-bottom: 8px;
+  }
+}

@@ -8,6 +8,7 @@ export type CoursePreview = {
 };
 
 export type CourseDetails = CoursePreview & {
+  description?: string;
   banner?: string;
   bannerWidth?: number;
   bannerColor?: string;

@@ -1,8 +1,21 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
+import { getCourses } from '@/api/coursesApi';
+import { getCourse } from '@/api/profileApi';
+import { apiCourses } from '@/test/fixtures/apiCourses';
 import App from '@/app/App';
 
-test('Приложение открывает главную страницу курсов', () => {
+jest.mock('@/api/coursesApi');
+jest.mock('@/api/profileApi');
+beforeEach(() => {
+  localStorage.clear();
+  jest.mocked(getCourses).mockResolvedValue(apiCourses);
+  jest
+    .mocked(getCourse)
+    .mockResolvedValue(apiCourses.find((item) => item.nameRU === 'Йога')!);
+});
+
+test('Приложение открывает главную страницу курсов', async () => {
   render(
     <MemoryRouter>
       <App />
@@ -15,19 +28,23 @@ test('Приложение открывает главную страницу к
       name: 'Начните заниматься спортом и улучшите качество жизни',
     }),
   ).toBeVisible();
+  expect(
+    await screen.findByRole('link', { name: 'О курсе «Йога»' }),
+  ).toBeVisible();
 });
 
-test('Карточка открывает описание выбранного курса', () => {
+test('Карточка открывает описание выбранного курса', async () => {
   render(
     <MemoryRouter>
       <App />
     </MemoryRouter>,
   );
-  fireEvent.click(screen.getByRole('link', { name: 'О курсе «Йога»' }));
+  fireEvent.click(await screen.findByRole('link', { name: 'О курсе «Йога»' }));
   expect(
-    screen.getByRole('heading', { level: 1, name: 'Йога' }),
+    await screen.findByRole('heading', { level: 1, name: 'Йога' }),
   ).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Направления' })).toBeVisible();
+  expect(screen.getByText('Подробнее о курсе')).toBeVisible();
   expect(
     screen.getByRole('button', { name: 'Войдите, чтобы добавить курс' }),
   ).toBeVisible();

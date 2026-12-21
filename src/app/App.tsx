@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import {
   Link,
   Route,
@@ -9,10 +9,6 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router';
-import { apiBaseUrl } from '@/config/environment';
-import { getCourse } from '@/api/profileApi';
-import { toCoursePreview } from '@/utils/coursePresentation';
-import type { CourseDetails } from '@/types/course';
 import useSession from '@/hooks/useSession';
 import ProfilePreview from '@/pages/ProfilePage/ProfilePreview';
 import ConnectedProfile from '@/pages/ProfilePage/ConnectedProfile';
@@ -22,11 +18,11 @@ import ConnectedWorkout from '@/pages/WorkoutPage/ConnectedWorkout';
 import Button from '@/components/Button/Button';
 import { profilePreviewUser } from '@/data/profilePreview';
 import type { UserPreview } from '@/types/user';
-import HomePage from '@/pages/HomePage/HomePage';
+import ConnectedHome from '@/pages/HomePage/ConnectedHome';
+import useCourseDetails from '@/hooks/useCourseDetails';
 import CoursePage from '@/pages/CoursePage/CoursePage';
 import Container from '@/components/Container/Container';
 import SiteHeader from '@/components/SiteHeader/SiteHeader';
-import { courseDetails } from '@/data/courseDetails';
 
 function CourseRoute({
   onSignOut,
@@ -38,36 +34,13 @@ function CourseRoute({
   const navigate = useNavigate();
   const { courseId } = useParams();
   const [searchParams] = useSearchParams();
-  const fixture = courseDetails.find((item) => item.id === courseId);
-  const [course, setCourse] = useState<CourseDetails | undefined>(fixture);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    if (fixture || !courseId || !apiBaseUrl) return;
-    const controller = new AbortController();
-    getCourse(courseId, controller.signal)
-      .then((data) => {
-        if (controller.signal.aborted) return;
-        const preview = toCoursePreview(data);
-        const appearance = courseDetails.find(
-          (item) => item.image === preview.image,
-        );
-        setCourse({
-          ...appearance,
-          ...preview,
-          fitting: data.fitting,
-          directions: data.directions,
-        });
-      })
-      .catch((reason: unknown) => {
-        if (!controller.signal.aborted)
-          setError(
-            reason instanceof Error
-              ? reason.message
-              : 'Не удалось загрузить курс.',
-          );
-      });
-    return () => controller.abort();
-  }, [fixture, courseId]);
+  const mode = searchParams.get('preview');
+  const isPreview = mode === 'guest' || mode === 'member';
+  const { course, error, isNotFound, retry } = useCourseDetails(
+    courseId,
+    isPreview,
+  );
+  if (isNotFound) return <NotFound />;
   if (error)
     return (
       <>
@@ -76,21 +49,20 @@ function CourseRoute({
           <Container>
             <h1>Не удалось открыть курс</h1>
             <p role="alert">{error}</p>
-            <Link to="/">На главную</Link>
+            <Button onClick={retry}>Повторить загрузку</Button>
           </Container>
         </main>
       </>
     );
-  if (!course && apiBaseUrl) return <ProfileLoading heading="Курс" />;
-  if (!course) return <NotFound />;
-  const isPreview = searchParams.get('preview') === 'member';
-  const user = isPreview ? profilePreviewUser : sessionUser;
+  if (!course) return <ProfileLoading heading="Курс" />;
+  const isMemberPreview = mode === 'member';
+  const user = isMemberPreview ? profilePreviewUser : sessionUser;
   return (
     <CoursePage
       course={course}
       user={user}
       onProfile={() =>
-        navigate(`/profile${isPreview ? '?preview=member' : ''}`)
+        navigate(`/profile${isMemberPreview ? '?preview=member' : ''}`)
       }
       onSignOut={onSignOut}
     />
@@ -155,16 +127,29 @@ export default function App() {
       <Route
         path="/"
         element={
-          <HomePage
-            user={user}
+          <ConnectedHome
+            key={search}
+            isPreview={
+              new URLSearchParams(search).get('preview') === 'guest' ||
+              isPreview
+            }
+            user={isPreview ? profilePreviewUser : user}
             onSignOut={signOut}
-            onProfile={() => navigate('/profile')}
+            onProfile={() =>
+              navigate(`/profile${isPreview ? '?preview=member' : ''}`)
+            }
           />
         }
       />
       <Route
         path="/courses/:courseId"
-        element={<CourseRoute key={pathname} user={user} onSignOut={signOut} />}
+        element={
+          <CourseRoute
+            key={`${pathname}${search}`}
+            user={user}
+            onSignOut={signOut}
+          />
+        }
       />
       <Route path="/profile" element={profile} />
       <Route
