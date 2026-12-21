@@ -31,5 +31,24 @@ test('Сопоставляет обложки по названию и сохр�
   });
   expect(
     toCoursePreview({ ...yoga, nameRU: 'Unknown', nameEN: 'Stretching' }).image,
-  ).toBe('/images/courses/stretching.jpg');
+  ).toBe('/images/courses/stretching.png');
+});
+
+test('Не теряет новый курс, для которого ещё нет оформления и метаданных', () => {
+  const course = {
+    ...apiCourses[0],
+    _id: 'new',
+    nameRU: 'Новый курс',
+    nameEN: 'New',
+    durationInDays: undefined,
+    dailyDurationInMinutes: undefined,
+  };
+  expect(toCoursePreview(course)).toMatchObject({
+    id: 'new',
+    title: 'Новый курс',
+    image: '/icons/profile.svg',
+    durationDays: 25,
+    dailyMinutes: { from: 20, to: 50 },
+  });
+  expect(toCourseDetails(course).description).toBe(course.description);
 });

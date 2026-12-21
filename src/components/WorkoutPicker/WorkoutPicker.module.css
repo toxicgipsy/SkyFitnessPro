@@ -4,7 +4,7 @@
 }
 .title {
   padding: 0;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
   font-size: 32px;
   line-height: 38px;
 }
@@ -103,16 +103,16 @@
 }
 @media (max-width: 767px) {
   .dialog {
-    padding: 30px 24px;
+    padding: 30px;
   }
   .title {
-    font-size: 28px;
-    line-height: 32px;
-    margin-bottom: 28px;
+    font-size: 32px;
+    line-height: 38px;
+    margin-bottom: 34px;
   }
   .name {
-    font-size: 22px;
-    line-height: 26px;
+    font-size: 24px;
+    line-height: 28px;
   }
   .subtitle {
     font-size: 16px;
@@ -120,6 +120,7 @@
   }
   .list {
     padding-right: 14px;
+    max-height: min(329px, calc(100dvh - 280px));
   }
 }
 

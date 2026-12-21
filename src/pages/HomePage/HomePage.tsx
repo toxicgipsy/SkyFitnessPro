@@ -74,6 +74,7 @@ export default function HomePage({
                   {courses.map((course, index) => (
                     <li key={course.id}>
                       <CourseCard
+                        animated
                         course={course}
                         loading={index < 3 ? 'eager' : 'lazy'}
                         onAddCourse={onAddCourse}

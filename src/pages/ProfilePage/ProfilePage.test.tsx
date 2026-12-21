@@ -57,7 +57,7 @@ test('Продолжение открывает список тренирово�
   ).toBeChecked();
   expect(within(dialog).getAllByRole('radio')).toHaveLength(5);
   expect(within(dialog).getByRole('button', { name: 'Начать' })).toBeEnabled();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Закрыть окно' }));
+  fireEvent(dialog, new Event('cancel', { cancelable: true }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 

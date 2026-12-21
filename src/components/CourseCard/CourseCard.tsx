@@ -14,6 +14,7 @@ type CourseCardProps = {
   isAdding?: boolean;
   detailsHref?: string;
   onOpenCourse?: () => void;
+  animated?: boolean;
   enrollment?: {
     progress: number;
     onRemove: () => void;
@@ -25,6 +26,7 @@ type CourseCardProps = {
 export default function CourseCard({
   course,
   loading = 'lazy',
+  animated = false,
   onAddCourse,
   isAdded = false,
   isAdding = false,
@@ -49,7 +51,7 @@ export default function CourseCard({
   );
   return (
     <article
-      className={`${styles.card} ${enrollment ? styles.enrolled : ''}`}
+      className={`${styles.card} ${enrollment ? styles.enrolled : ''} ${animated ? styles.animated : ''}`}
       aria-labelledby={`course-${course.id}`}
       style={{ '--course-accent': course.accentColor } as CSSProperties}
     >

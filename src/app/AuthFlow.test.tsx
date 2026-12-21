@@ -77,7 +77,10 @@ test('Закрытие входа отменяет намерение добав
   fireEvent.click(
     await screen.findByRole('button', { name: 'Добавить курс «Йога»' }),
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Закрыть окно' }));
+  fireEvent(
+    screen.getByRole('dialog'),
+    new Event('cancel', { cancelable: true }),
+  );
   fireEvent.click(screen.getByRole('button', { name: 'Войти' }));
   signIn();
   await waitFor(() =>

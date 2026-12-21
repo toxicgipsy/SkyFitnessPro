@@ -55,14 +55,6 @@ export default function Dialog({
           onClose();
       }}
     >
-      <button
-        className={styles.close}
-        type="button"
-        onClick={onClose}
-        aria-label="Закрыть окно"
-      >
-        ×
-      </button>
       <h2
         id={titleId}
         className={[

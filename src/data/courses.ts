@@ -4,7 +4,7 @@ export const previewCourses: CoursePreview[] = [
   {
     id: 'yoga',
     title: 'Йога',
-    image: '/images/courses/yoga.jpg',
+    image: '/images/courses/yoga.png',
     durationDays: 25,
     dailyMinutes: { from: 20, to: 50 },
     accentColor: '#ffc700',
@@ -12,7 +12,7 @@ export const previewCourses: CoursePreview[] = [
   {
     id: 'stretching',
     title: 'Стретчинг',
-    image: '/images/courses/stretching.jpg',
+    image: '/images/courses/stretching.png',
     durationDays: 25,
     dailyMinutes: { from: 20, to: 50 },
     accentColor: '#2495d0',
@@ -20,7 +20,7 @@ export const previewCourses: CoursePreview[] = [
   {
     id: 'fitness',
     title: 'Фитнес',
-    image: '/images/courses/fitness.jpg',
+    image: '/images/courses/fitness.png',
     durationDays: 25,
     dailyMinutes: { from: 20, to: 50 },
     accentColor: '#ffa000',
@@ -28,7 +28,7 @@ export const previewCourses: CoursePreview[] = [
   {
     id: 'step-aerobics',
     title: 'Степ-аэробика',
-    image: '/images/courses/step-aerobics.jpg',
+    image: '/images/courses/step-aerobics.png',
     durationDays: 25,
     dailyMinutes: { from: 20, to: 50 },
     accentColor: '#ff7c69',
@@ -36,7 +36,7 @@ export const previewCourses: CoursePreview[] = [
   {
     id: 'bodyflex',
     title: 'Бодифлекс',
-    image: '/images/courses/bodyflex.jpg',
+    image: '/images/courses/bodyflex.png',
     durationDays: 25,
     dailyMinutes: { from: 20, to: 50 },
     accentColor: '#82458c',

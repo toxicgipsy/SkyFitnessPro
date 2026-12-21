@@ -146,3 +146,25 @@ button.titleLink {
 .addButton[data-added] {
   opacity: 1;
 }
+
+.animated {
+  position: relative;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .animated:hover {
+    z-index: 1;
+    transform: scale(1.025);
+    box-shadow: 0 8px 60px rgb(0 0 0 / 13%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    transition: none;
+  }
+  .animated:hover {
+    transform: none;
+  }
+}

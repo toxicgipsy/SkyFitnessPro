@@ -21,7 +21,7 @@ test('Каталог загружается с сервера, сортируе�
     id: 'ab1c3f',
     durationDays: 20,
     dailyMinutes: { from: 10, to: 30 },
-    image: '/images/courses/yoga.jpg',
+    image: '/images/courses/yoga.png',
   });
 });
 

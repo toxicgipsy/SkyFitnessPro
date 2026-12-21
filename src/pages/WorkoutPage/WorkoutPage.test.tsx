@@ -102,6 +102,9 @@ test('Закрытие формы отменяет незавершённый з
   edit();
   fireEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
   const signal = onSave.mock.calls[0][1] as AbortSignal;
-  fireEvent.click(screen.getByRole('button', { name: 'Закрыть окно' }));
+  fireEvent(
+    screen.getByRole('dialog'),
+    new Event('cancel', { cancelable: true }),
+  );
   expect(signal.aborted).toBe(true);
 });
