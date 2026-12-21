@@ -17,6 +17,8 @@ module.exports = {
   coverageProvider: 'v8',
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
+    'functions/**/*.ts',
+    '!functions/**/*.test.ts',
     '!src/**/*.d.ts',
     '!src/main.tsx',
     '!src/test/**',

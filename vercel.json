@@ -1,9 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/api/fitness/:path*",
-      "destination": "https://webdev-hw-api.herokuapp.com/api/fitness/:path*"
-    },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}

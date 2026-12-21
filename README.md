@@ -42,7 +42,9 @@ npm run build
 
 Покрытие тестами — `npm run test:coverage`. Посмотреть собранную версию — `npm run preview`.
 
-Для деплоя подготовлен `vercel.json`. Команда сборки — `npm run build`, папка с результатом — `dist`.
+Деплой — через Cloudflare Pages. Команда `npm run deploy` собирает приложение и публикует папку `dist`. Перед первой публикацией нужно войти в Cloudflare через `npx wrangler login`.
+
+Прокси API находится в `functions/api/fitness`, настройки публикации — в `wrangler.jsonc`. Чтобы проверить сборку вместе с прокси локально: `npm run build`, затем `npm run preview:cloudflare`.
 
 ## Ссылки
 
