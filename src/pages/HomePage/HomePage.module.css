@@ -1,0 +1,25 @@
+.catalog {
+  margin-top: 50px;
+}
+@media (max-width: 1100px) {
+  .catalog {
+    margin-top: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .catalog {
+    margin-top: 32px;
+  }
+}
+
+.error {
+  padding: 30px;
+  border-radius: 30px;
+  background: #fff;
+  font-size: 18px;
+  line-height: 26px;
+}
+.error p {
+  margin: 0 0 20px;
+  color: #b42318;
+}

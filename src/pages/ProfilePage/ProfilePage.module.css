@@ -1,0 +1,65 @@
+.main {
+  margin-top: 50px;
+  padding-bottom: 280px;
+}
+.heading {
+  margin: 0 0 37px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+}
+.courses {
+  margin-top: 60px;
+}
+.courses > .heading {
+  margin-bottom: 36px;
+}
+.error {
+  margin: 0 0 24px;
+  color: #b42318;
+  font-size: 18px;
+  line-height: 26px;
+}
+.empty {
+  padding: 40px 30px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 4px 67px rgb(0 0 0 / 8%);
+  font-size: 20px;
+  line-height: 28px;
+}
+.empty p {
+  margin: 0 0 20px;
+}
+.empty a {
+  text-underline-offset: 4px;
+}
+@media (max-width: 767px) {
+  .main {
+    margin-top: 40px;
+    padding-bottom: 0;
+  }
+  .heading {
+    margin-bottom: 21px;
+    font-size: 24px;
+    line-height: 28px;
+  }
+  .courses {
+    margin-top: 24px;
+  }
+  .courses > .heading {
+    margin-bottom: 21px;
+  }
+  .empty {
+    padding: 30px 22px;
+  }
+}
+
+.toTop {
+  display: none;
+}
+@media (max-width: 767px) {
+  .toTop {
+    display: block;
+  }
+}

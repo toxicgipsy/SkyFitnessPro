@@ -1,0 +1,129 @@
+.dialog {
+  width: 460px;
+  padding: 40px;
+}
+.title {
+  padding: 0;
+  margin-bottom: 48px;
+  font-size: 32px;
+  line-height: 38px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: min(360px, calc(100dvh - 280px));
+  margin: 0;
+  padding: 0 24px 0 0;
+  overflow-y: auto;
+  border: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #000 #f7f7f7;
+  scrollbar-gutter: stable;
+}
+.list::-webkit-scrollbar {
+  width: 6px;
+}
+.list::-webkit-scrollbar-track {
+  border-radius: 10px;
+  background: #f7f7f7;
+}
+.list::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #000;
+}
+.hidden,
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #ccc;
+  cursor: pointer;
+}
+.row:has(.radio:focus-visible) {
+  outline: 2px solid #000;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.indicator {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+.circle {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+.radio:checked + .indicator .circle::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.text {
+  min-width: 0;
+}
+.name {
+  display: block;
+  font-size: 24px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+.subtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 22px;
+}
+.start {
+  width: 100%;
+  margin-top: 34px;
+}
+.empty {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+}
+@media (max-width: 767px) {
+  .dialog {
+    padding: 30px;
+  }
+  .title {
+    font-size: 32px;
+    line-height: 38px;
+    margin-bottom: 34px;
+  }
+  .name {
+    font-size: 24px;
+    line-height: 28px;
+  }
+  .subtitle {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .list {
+    padding-right: 14px;
+    max-height: min(329px, calc(100dvh - 280px));
+  }
+}
+
+.row[data-selected] .name {
+  font-weight: 500;
+}

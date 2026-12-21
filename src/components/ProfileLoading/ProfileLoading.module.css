@@ -1,0 +1,93 @@
+.main {
+  margin-top: 50px;
+  padding-bottom: 80px;
+}
+.heading {
+  margin: 0 0 40px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+}
+.profile {
+  display: flex;
+  gap: 33px;
+  padding: 30px;
+  border-radius: 30px;
+  background: #fff;
+}
+.profile > div {
+  flex: 1;
+}
+.avatar {
+  width: 197px;
+  height: 197px;
+  border-radius: 20px;
+}
+.line {
+  display: block;
+  width: 65%;
+  height: 24px;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+.avatar,
+.line,
+.cover {
+  background: #eee;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 100px;
+}
+.card {
+  padding-bottom: 30px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #fff;
+}
+.cover {
+  display: block;
+  aspect-ratio: 360 / 325;
+  border-radius: 30px;
+}
+.card .line {
+  margin-left: 30px;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .main {
+    margin-top: 40px;
+  }
+  .heading {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .profile {
+    flex-direction: column;
+  }
+  .profile > div {
+    width: 100%;
+  }
+  .avatar {
+    width: 140px;
+    height: 140px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+}

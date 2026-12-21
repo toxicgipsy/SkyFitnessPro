@@ -1,0 +1,56 @@
+.field {
+  min-width: 0;
+}
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  line-height: 20px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 17px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  color: #000;
+  background: #fff;
+  font-size: 18px;
+  line-height: 22px;
+}
+.input::placeholder {
+  color: #d0d0d0;
+  opacity: 1;
+}
+.input:focus {
+  border-color: #000;
+  outline: 2px solid rgb(0 0 0 / 8%);
+  outline-offset: 1px;
+}
+.invalid,
+.invalid:focus {
+  border-color: #ff003d;
+}
+.input:disabled {
+  color: #999;
+  background: #fafafa;
+}
+
+.input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.input[type='number']::-webkit-inner-spin-button,
+.input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}

@@ -1,8 +1,10 @@
 module.exports = {
   testEnvironment: 'jsdom',
+  setupFiles: ['<rootDir>/jest.polyfills.js'],
   setupFilesAfterEnv: ['<rootDir>/src/test/setup.ts'],
   transform: { '^.+\\.[jt]sx?$': 'babel-jest' },
   moduleNameMapper: {
+    '^@/config/environment$': '<rootDir>/src/test/environmentMock.ts',
     '^@/(.*)$': '<rootDir>/src/$1',
     '\\.module\\.css$': 'identity-obj-proxy',
     '\\.css$': '<rootDir>/src/test/styleMock.cjs',
@@ -15,6 +17,8 @@ module.exports = {
   coverageProvider: 'v8',
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
+    'functions/**/*.ts',
+    '!functions/**/*.test.ts',
     '!src/**/*.d.ts',
     '!src/main.tsx',
     '!src/test/**',

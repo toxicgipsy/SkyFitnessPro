@@ -1,0 +1,52 @@
+.card {
+  display: flex;
+  gap: 33px;
+  min-height: 257px;
+  padding: 30px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 4px 67px rgb(0 0 0 / 8%);
+}
+.details {
+  min-width: 0;
+}
+.name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 38px;
+  overflow-wrap: anywhere;
+}
+.login {
+  margin: 24px 0 44px;
+  font-size: 18px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+.signOut {
+  min-width: 192px;
+}
+@media (max-width: 767px) {
+  .card {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+  }
+  .details {
+    width: 100%;
+    text-align: left;
+  }
+  .name {
+    font-size: 24px;
+    line-height: 28px;
+  }
+  .login {
+    margin: 18px 0;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .signOut {
+    width: 100%;
+  }
+}

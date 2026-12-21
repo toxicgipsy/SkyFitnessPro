@@ -1,0 +1,14 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-bottom: 30px;
+  }
+}
