@@ -1,0 +1,40 @@
+.header {
+  padding-top: 50px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 22px;
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding-top: 40px;
+  }
+
+  .row {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tagline {
+    display: none;
+  }
+}

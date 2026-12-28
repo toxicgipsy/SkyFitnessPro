@@ -1,0 +1,43 @@
+.notice {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 18px 20px;
+  border: 1px solid #e1e1e1;
+  border-radius: 20px;
+  color: #000;
+  background: #fff;
+  box-shadow: 0 4px 40px rgb(0 0 0 / 12%);
+  font-size: 16px;
+  line-height: 22px;
+}
+.success {
+  border-left: 5px solid var(--color-accent);
+}
+.error {
+  border-left: 5px solid #ff003d;
+}
+.notice span {
+  flex: 1;
+}
+.notice button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .notice {
+    right: 16px;
+    bottom: 16px;
+  }
+}

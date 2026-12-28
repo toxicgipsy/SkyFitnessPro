@@ -1,0 +1,41 @@
+.dialog {
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  padding: 40px;
+  overflow: auto;
+  border: 0;
+  border-radius: 30px;
+  color: #000;
+  background: #fff;
+  box-shadow: 0 4px 67px rgb(0 0 0 / 12%);
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 20%);
+}
+.title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 34px;
+}
+@media (max-width: 767px) {
+  .dialog {
+    padding: 30px 24px;
+  }
+  .title {
+    font-size: 24px;
+    line-height: 29px;
+  }
+}
+
+.hiddenTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

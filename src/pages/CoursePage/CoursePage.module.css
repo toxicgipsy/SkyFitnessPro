@@ -1,0 +1,13 @@
+.page {
+  overflow-x: clip;
+}
+.main {
+  margin-top: 64px;
+  padding-bottom: 46px;
+}
+@media (max-width: 767px) {
+  .main {
+    margin-top: 39px;
+    padding-bottom: 30px;
+  }
+}

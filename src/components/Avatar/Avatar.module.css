@@ -1,0 +1,25 @@
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.small {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.large {
+  width: 197px;
+  height: 197px;
+  border-radius: 20px;
+}
+@media (max-width: 767px) {
+  .small {
+    width: 32px;
+    height: 32px;
+  }
+  .large {
+    width: 140px;
+    height: 140px;
+  }
+}
