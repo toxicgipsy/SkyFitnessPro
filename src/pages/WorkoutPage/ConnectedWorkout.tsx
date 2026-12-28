@@ -88,6 +88,7 @@ export default function ConnectedWorkout({
       courseTitle={data.course.nameRU}
       workoutNumber={data.course.workouts.indexOf(workoutId) + 1}
       initialProgress={data.progress.progressData}
+      initialWorkoutCompleted={data.progress.workoutCompleted}
       user={user}
       onSignOut={onSignOut}
       onSave={async (progressData, signal) => {

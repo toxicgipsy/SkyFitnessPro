@@ -12,16 +12,19 @@ const workout: ApiWorkout = {
     { _id: 'e2', name: 'Наклоны назад', quantity: 20 },
   ],
 };
+const workoutWithoutExercises = { ...workout, exercises: [] };
 const user = { name: 'Пользователь', email: 'user@example.com' };
 function openWorkout(
   onSave: (progress: number[], signal?: AbortSignal) => Promise<void>,
-  video = workout.video,
+  workoutDetails = workout,
+  initialWorkoutCompleted = false,
 ) {
-  render(
+  return render(
     <MemoryRouter>
       <WorkoutPage
-        workout={{ ...workout, video }}
-        initialProgress={[2, 7]}
+        workout={workoutDetails}
+        initialProgress={[2, 7].slice(0, workoutDetails.exercises.length)}
+        initialWorkoutCompleted={initialWorkoutCompleted}
         user={user}
         onSignOut={jest.fn()}
         onSave={onSave}
@@ -78,11 +81,63 @@ test('При ошибке сохраняет поля и не показывае
     screen.queryByRole('dialog', { name: 'Ваш прогресс засчитан!' }),
   ).not.toBeInTheDocument();
 });
+test('Завершает тренировку без упражнений и блокирует повторное сохранение', async () => {
+  const onSave = jest.fn().mockResolvedValue(undefined);
+  openWorkout(onSave, workoutWithoutExercises);
+  const button = screen.getByRole('button', {
+    name: 'Отметить как выполненную',
+  });
+  fireEvent.click(button);
+  expect(button).toBeDisabled();
+  fireEvent.click(button);
+  expect(onSave).toHaveBeenCalledTimes(1);
+  expect(onSave).toHaveBeenCalledWith([], expect.any(AbortSignal));
+  expect(screen.queryByText('Тренировка выполнена.')).not.toBeInTheDocument();
+
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Ваш прогресс засчитан!',
+  });
+  expect(dialog).toBeVisible();
+  fireEvent(dialog, new Event('cancel', { cancelable: true }));
+  expect(screen.getByText('Тренировка выполнена.')).toBeVisible();
+  expect(button).not.toBeInTheDocument();
+});
+test('Показывает сохранённый статус тренировки без упражнений при открытии', () => {
+  openWorkout(jest.fn(), workoutWithoutExercises, true);
+  expect(screen.getByText('Тренировка выполнена.')).toBeVisible();
+  expect(
+    screen.queryByRole('button', { name: 'Отметить как выполненную' }),
+  ).not.toBeInTheDocument();
+});
+test('Позволяет повторить завершение тренировки без упражнений после ошибки', async () => {
+  const onSave = jest
+    .fn()
+    .mockRejectedValueOnce(new Error('Сервер недоступен'))
+    .mockResolvedValueOnce(undefined);
+  openWorkout(onSave, workoutWithoutExercises);
+  const button = screen.getByRole('button', {
+    name: 'Отметить как выполненную',
+  });
+  fireEvent.click(button);
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Сервер недоступен',
+  );
+  expect(button).toBeEnabled();
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.queryByText('Тренировка выполнена.')).not.toBeInTheDocument();
+
+  fireEvent.click(button);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(
+    await screen.findByRole('dialog', { name: 'Ваш прогресс засчитан!' }),
+  ).toBeVisible();
+  expect(onSave).toHaveBeenCalledTimes(2);
+});
 test.each(['100', '-1', '1.5', ''])(
   'Отклоняет неверное количество повторений: %s',
   (value) => {
     const onSave = jest.fn();
-    openWorkout(onSave, 'https://example.com/video');
+    openWorkout(onSave, { ...workout, video: 'https://example.com/video' });
     edit();
     expect(document.querySelector('iframe')).toBeNull();
     const input = screen.getByRole('spinbutton', { name: /наклоны вперед/ });
@@ -106,5 +161,19 @@ test('Закрытие формы отменяет незавершённый з
     screen.getByRole('dialog'),
     new Event('cancel', { cancelable: true }),
   );
+  expect(signal.aborted).toBe(true);
+});
+
+test('Уход со страницы отменяет сохранение тренировки без упражнений', () => {
+  const onSave = jest.fn<Promise<void>, [number[], AbortSignal?]>(
+    () => new Promise<void>(() => {}),
+  );
+  const { unmount } = openWorkout(onSave, workoutWithoutExercises);
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Отметить как выполненную' }),
+  );
+  const signal = onSave.mock.calls[0][1] as AbortSignal;
+  expect(signal.aborted).toBe(false);
+  unmount();
   expect(signal.aborted).toBe(true);
 });

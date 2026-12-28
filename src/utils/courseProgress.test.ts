@@ -91,3 +91,24 @@ test('Нулевые цели и отсутствующие значения н�
     }),
   ).toBe(0);
 });
+
+test('Завершённая тренировка без упражнений увеличивает прогресс курса', () => {
+  const emptyWorkouts = workouts.map((workout) => ({
+    ...workout,
+    exercises: [],
+  }));
+  const saved = { workoutId: 'a', workoutCompleted: true, progressData: [] };
+  expect(calculateCourseProgress(emptyWorkouts, progress)).toBe(0);
+  expect(
+    calculateCourseProgress(emptyWorkouts, {
+      ...progress,
+      workoutsProgress: [saved],
+    }),
+  ).toBe(50);
+  expect(
+    calculateCourseProgress(emptyWorkouts, {
+      ...progress,
+      workoutsProgress: [saved, { ...saved, workoutId: 'b' }],
+    }),
+  ).toBe(100);
+});
